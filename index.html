@@ -1,0 +1,2385 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fuzen - Build SaaS Apps Without Code | AI-Powered NoCode Platform</title>
+  <meta name="description"
+    content="Build fully scalable SaaS applications without coding. Fuzen is the AI-powered NoCode platform trusted by 50,000+ builders worldwide.">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/x-icon" href="images/fuzen-favicon.png">
+
+  <!-- CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/all.min.css">
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #6366F1;
+      --primary-light: #818CF8;
+      --primary-dark: #4F46E5;
+      --accent: #EC4899;
+      --accent-light: #F472B6;
+      --success: #10B981;
+      --warning: #F59E0B;
+      --bg-white: #FFFFFF;
+      --bg-gray: #F9FAFB;
+      --bg-light: #F3F4F6;
+      --text-dark: #111827;
+      --text-gray: #6B7280;
+      --text-light: #9CA3AF;
+      --border: #E5E7EB;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: transparent;
+      color: var(--text-dark);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Organic Animation Paths */
+    @keyframes blob-bounce {
+
+      0%,
+      100% {
+        transform: translate(0, 0) scale(1);
+      }
+
+      25% {
+        transform: translate(40px, -50px) scale(1.1);
+      }
+
+      50% {
+        transform: translate(0, -20px) scale(0.9);
+      }
+
+      75% {
+        transform: translate(-40px, 30px) scale(1.05);
+      }
+    }
+
+    @keyframes blob-sway {
+
+      0%,
+      100% {
+        transform: translate(0, 0) scale(1) rotate(0deg);
+      }
+
+      33% {
+        transform: translate(50px, 50px) scale(1.1) rotate(20deg);
+      }
+
+      66% {
+        transform: translate(-30px, -20px) scale(0.95) rotate(-10deg);
+      }
+    }
+
+    @keyframes blob-spin {
+
+      0%,
+      100% {
+        transform: translate(0, 0) scale(1);
+      }
+
+      33% {
+        transform: translate(-40px, 40px) scale(1.2);
+      }
+
+      66% {
+        transform: translate(40px, -30px) scale(0.85);
+      }
+    }
+
+    .animate-blob-bounce {
+      animation: blob-bounce 20s infinite ease-in-out;
+    }
+
+    .animate-blob-sway {
+      animation: blob-sway 15s infinite ease-in-out alternate;
+    }
+
+    .animate-blob-spin {
+      animation: blob-spin 18s infinite ease-in-out reverse;
+    }
+
+    .animate-blob {
+      animation: blob 10s infinite ease-in-out;
+    }
+
+    .animation-delay-2000 {
+      animation-delay: 2s;
+    }
+
+    .animation-delay-4000 {
+      animation-delay: 4s;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    /* Navigation */
+    nav {
+      backdrop-filter: blur(20px) saturate(180%);
+      background: rgba(255, 255, 255, 0.8);
+      border-bottom: 1px solid var(--border);
+      transition: all 0.3s ease;
+    }
+
+    nav.scrolled {
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Gradient Text */
+    .gradient-text {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Premium Buttons */
+    .btn-primary {
+      position: relative;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: white;
+      padding: 1rem 2rem;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 1rem;
+      border: none;
+      cursor: pointer;
+      overflow: hidden;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.4);
+      display: inline-block;
+      text-decoration: none;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(99, 102, 241, 0.5);
+    }
+
+    .btn-secondary {
+      background: white;
+      border: 2px solid var(--border);
+      color: var(--text-dark);
+      padding: 1rem 2rem;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: inline-block;
+      text-decoration: none;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.2);
+    }
+
+    /* Glass Card */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .glass-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+      border-color: var(--primary-light);
+    }
+
+    /* Hero Animation */
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(-20px);
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .fade-in-up {
+      animation: fadeInUp 0.8s ease-out forwards;
+    }
+
+    .float {
+      animation: float 6s ease-in-out infinite;
+    }
+
+    /* Gradient Orbs */
+    .gradient-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.3;
+      pointer-events: none;
+    }
+
+    /* Feature Icon */
+    .feature-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      transition: all 0.3s ease;
+    }
+
+    .glass-card:hover .feature-icon {
+      transform: scale(1.1) rotate(5deg);
+    }
+
+    /* Stats Animation */
+    @keyframes countUp {
+      from {
+        opacity: 0;
+        transform: scale(0.5);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .stat-number {
+      font-size: 3.5rem;
+      font-weight: 800;
+      line-height: 1;
+      animation: countUp 0.6s ease-out forwards;
+    }
+
+    /* Category Pills */
+    .category-pill {
+      padding: 0.625rem 1.25rem;
+      border-radius: 9999px;
+      border: 1.5px solid #e5e7eb;
+      background: white;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #6b7280;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .category-pill:hover {
+      border-color: #6366f1;
+      color: #6366f1;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.15);
+    }
+
+    .category-pill.active {
+      background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+      border-color: transparent;
+      color: white;
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+    }
+
+    /* Prompt Box Container */
+    .prompt-box-container {
+      max-width: 850px;
+      margin: 0 auto;
+    }
+
+    .prompt-box {
+      background: white;
+      border-radius: 24px;
+      padding: 2rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.03);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .prompt-box:hover {
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(99, 102, 241, 0.1);
+      transform: translateY(-4px);
+    }
+
+    .prompt-textarea {
+      width: 100%;
+      min-height: 120px;
+      border: none;
+      resize: none;
+      font-size: 1.125rem;
+      color: #1f2937;
+      line-height: 1.6;
+      outline: none;
+      background: transparent;
+    }
+
+    .prompt-textarea::placeholder {
+      color: #9ca3af;
+    }
+
+    .char-counter {
+      font-weight: 500;
+    }
+
+    /* Generate Button */
+    .generate-btn {
+      background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+      color: white;
+      padding: 0.875rem 2rem;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 1rem;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 4px 16px rgba(99, 102, 241, 0.3);
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .generate-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(99, 102, 241, 0.4);
+    }
+
+    .generate-btn:active {
+      transform: translateY(0);
+    }
+
+    /* Feature Card Enhanced */
+    .feature-card {
+      background: white;
+      border-radius: 20px;
+      padding: 2rem;
+      border: 1px solid #f3f4f6;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #6366f1, #8b5cf6, #ec4899);
+      transform: scaleX(0);
+      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+      border-color: #e5e7eb;
+    }
+
+    .feature-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .feature-card-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      margin-bottom: 1.5rem;
+      transition: all 0.3s ease;
+    }
+
+    .feature-card:hover .feature-card-icon {
+      transform: scale(1.1) rotate(5deg);
+    }
+
+    /* Bento Grid Layout */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 1.5rem;
+      position: relative;
+    }
+
+    .bento-item {
+      background: white;
+      border-radius: 24px;
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+      border: 1px solid #f3f4f6;
+    }
+
+    .bento-item::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, transparent 0%, rgba(99, 102, 241, 0.05) 100%);
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+
+    .bento-item:hover::before {
+      opacity: 1;
+    }
+
+    .bento-item:hover {
+      transform: translateY(-12px) scale(1.02);
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(99, 102, 241, 0.1);
+      border-color: rgba(99, 102, 241, 0.2);
+    }
+
+    /* Bento Grid Sizes */
+    .bento-large {
+      grid-column: span 8;
+      min-height: 400px;
+    }
+
+    .bento-medium {
+      grid-column: span 4;
+      min-height: 400px;
+    }
+
+    .bento-small {
+      grid-column: span 4;
+      min-height: 280px;
+    }
+
+    .bento-wide {
+      grid-column: span 6;
+      min-height: 320px;
+    }
+
+    @media (max-width: 1024px) {
+
+      .bento-large,
+      .bento-medium,
+      .bento-small,
+      .bento-wide {
+        grid-column: span 12;
+      }
+    }
+
+    /* Floating Icon Animation */
+    .floating-icon {
+      width: 80px;
+      height: 80px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      margin-bottom: 1.5rem;
+      position: relative;
+      transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .bento-item:hover .floating-icon {
+      transform: translateY(-8px) rotate(5deg) scale(1.1);
+    }
+
+    /* Animated Gradient Background */
+    .gradient-bg {
+      position: absolute;
+      width: 200%;
+      height: 200%;
+      top: -50%;
+      left: -50%;
+      background: linear-gradient(45deg, #6366f1, #8b5cf6, #ec4899, #6366f1);
+      background-size: 400% 400%;
+      animation: gradientShift 15s ease infinite;
+      opacity: 0.05;
+      z-index: 0;
+    }
+
+    @keyframes gradientShift {
+
+      0%,
+      100% {
+        background-position: 0% 50%;
+      }
+
+      50% {
+        background-position: 100% 50%;
+      }
+    }
+
+    .bento-item:hover .gradient-bg {
+      opacity: 0.1;
+      animation-duration: 8s;
+    }
+
+    /* Feature Stats */
+    .feature-stat {
+      font-size: 3.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+      transition: all 0.3s ease;
+    }
+
+    .bento-item:hover .feature-stat {
+      transform: scale(1.05);
+    }
+
+    /* Interactive Code Preview */
+    .code-preview {
+      background: #1e1e1e;
+      border-radius: 12px;
+      padding: 1.5rem;
+      font-family: 'Monaco', 'Courier New', monospace;
+      font-size: 0.875rem;
+      color: #d4d4d4;
+      margin-top: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .code-line {
+      opacity: 0;
+      transform: translateX(-10px);
+      animation: codeSlideIn 0.5s ease forwards;
+    }
+
+    .code-line:nth-child(1) {
+      animation-delay: 0.1s;
+    }
+
+    .code-line:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    .code-line:nth-child(3) {
+      animation-delay: 0.3s;
+    }
+
+    @keyframes codeSlideIn {
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    /* Shimmer Effect */
+    .shimmer {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .shimmer::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      animation: shimmer 3s infinite;
+    }
+
+    @keyframes shimmer {
+      100% {
+        left: 100%;
+      }
+    }
+
+    /* 3D Card Effect */
+    .card-3d {
+      transform-style: preserve-3d;
+      perspective: 1000px;
+    }
+
+    .card-3d:hover {
+      transform: rotateY(5deg) rotateX(5deg);
+    }
+
+    /* Revolutionary Layout Styles */
+    .split-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      margin-bottom: 6rem;
+      position: relative;
+    }
+
+    .split-section:nth-child(even) {
+      direction: rtl;
+    }
+
+    .split-section:nth-child(even)>* {
+      direction: ltr;
+    }
+
+    @media (max-width: 1024px) {
+      .split-section {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .split-section:nth-child(even) {
+        direction: ltr;
+      }
+    }
+
+    /* Visual Content Box */
+    .visual-box {
+      position: relative;
+      background: linear-gradient(135deg, #f5f7fa 0%, #ffffff 100%);
+      border-radius: 32px;
+      padding: 3rem;
+      overflow: hidden;
+      border: 1px solid #e5e7eb;
+      transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .visual-box:hover {
+      transform: scale(1.02);
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.1);
+    }
+
+    .visual-box::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.1) 0%, transparent 70%);
+      animation: rotate 20s linear infinite;
+    }
+
+    @keyframes rotate {
+      from {
+        transform: rotate(0deg);
+      }
+
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* Floating Icon Badge */
+    .icon-badge {
+      width: 100px;
+      height: 100px;
+      border-radius: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+      animation: float 3s ease-in-out infinite;
+      position: relative;
+      z-index: 10;
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(-20px);
+      }
+    }
+
+    /* Overlapping Elements */
+    .overlap-container {
+      position: relative;
+      min-height: 400px;
+    }
+
+    .overlap-back {
+      position: absolute;
+      top: 40px;
+      left: 40px;
+      right: 0;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 24px;
+      height: 90%;
+      opacity: 0.1;
+    }
+
+    .overlap-front {
+      position: relative;
+      background: white;
+      border-radius: 24px;
+      padding: 2.5rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+      border: 1px solid #e5e7eb;
+    }
+
+    /* Animated Number Display */
+    .big-stat {
+      font-size: 5rem;
+      font-weight: 800;
+      line-height: 1;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 1rem;
+    }
+
+    /* Progress Bar */
+    .progress-bar {
+      height: 8px;
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 1rem 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+      border-radius: 999px;
+      animation: progressGrow 2s ease-out forwards;
+    }
+
+    @keyframes progressGrow {
+      from {
+        width: 0%;
+      }
+    }
+
+    /* Feature Tag */
+    .feature-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%);
+      border: 1.5px solid rgba(99, 102, 241, 0.3);
+      border-radius: 999px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #4f46e5;
+      margin: 0.5rem 0.5rem 0.5rem 0;
+      transition: all 0.3s ease;
+    }
+
+    .feature-tag:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.2);
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.2) 0%, rgba(139, 92, 246, 0.2) 100%);
+    }
+
+    /* Decorative Shape */
+    .deco-shape {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.6;
+      filter: blur(60px);
+      animation: pulse 4s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        transform: scale(1);
+        opacity: 0.6;
+      }
+
+      50% {
+        transform: scale(1.2);
+        opacity: 0.8;
+      }
+    }
+
+    /* Screenshot Frame */
+    .screenshot-frame {
+      background: #1e1e1e;
+      border-radius: 16px;
+      padding: 0.5rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .screenshot-frame::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 40px;
+      background: #2d2d2d;
+      display: flex;
+      align-items: center;
+    }
+
+    .screenshot-content {
+      background: #f5f7fa;
+      border-radius: 12px;
+      min-height: 200px;
+      margin-top: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      color: #cbd5e1;
+    }
+
+    /* Stat Grid */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .stat-item {
+      text-align: center;
+      padding: 1.5rem;
+      background: linear-gradient(135deg, #f5f7fa 0%, #ffffff 100%);
+      border-radius: 16px;
+      border: 1px solid #e5e7eb;
+      transition: all 0.3s ease;
+    }
+
+    .stat-item:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .stat-label {
+      font-size: 0.875rem;
+      color: #6b7280;
+      margin-top: 0.5rem;
+    }
+
+    /* Testimonial Card */
+    .testimonial-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem;
+      transition: all 0.3s ease;
+    }
+
+    .testimonial-card:hover {
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.1);
+      transform: translateY(-4px);
+    }
+
+    /* Pricing Card */
+    .pricing-card {
+      background: white;
+      border: 2px solid var(--border);
+      border-radius: 24px;
+      padding: 2.5rem;
+      transition: all 0.4s ease;
+      position: relative;
+    }
+
+    .pricing-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-8px);
+      box-shadow: 0 20px 60px rgba(99, 102, 241, 0.2);
+    }
+
+    .pricing-card.featured {
+      border: 3px solid var(--primary);
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.05) 0%, rgba(236, 72, 153, 0.05) 100%);
+    }
+
+    .pricing-card.featured::before {
+      content: 'Most Popular';
+      position: absolute;
+      top: -16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: white;
+      padding: 0.5rem 1.5rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Integration Logo */
+    .integration-logo {
+      width: 80px;
+      height: 80px;
+      border-radius: 16px;
+      background: white;
+      border: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      font-size: 32px;
+    }
+
+    .integration-logo:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+      border-color: var(--primary);
+    }
+
+    /* CTA Box */
+    .cta-box {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      border-radius: 32px;
+      padding: 4rem 3rem;
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-box::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+      animation: rotate 20s linear infinite;
+    }
+
+    @keyframes rotate {
+      from {
+        transform: rotate(0deg);
+      }
+
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* Smooth Scroll */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg-light);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      border-radius: 10px;
+    }
+
+    /* Badge */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      background: rgba(99, 102, 241, 0.1);
+      border: 1px solid rgba(99, 102, 241, 0.2);
+      border-radius: 999px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    /* Logo Grid */
+    .logo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 2rem;
+      align-items: center;
+      justify-items: center;
+    }
+
+    /* Company Logo Marquee Animation */
+    .logo-marquee {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .logo-track {
+      display: flex;
+      align-items: center;
+      gap: 4rem;
+      animation: scroll-logos 40s linear infinite;
+      width: fit-content;
+    }
+
+    @keyframes scroll-logos {
+      0% {
+        transform: translateX(0);
+      }
+
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    .logo-marquee:hover .logo-track {
+      animation-play-state: paused;
+    }
+
+    .company-logo {
+      opacity: 0.5;
+      filter: grayscale(1);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      max-height: 45px;
+      width: auto;
+      flex-shrink: 0;
+    }
+
+    .company-logo:hover {
+      opacity: 1;
+      filter: grayscale(0);
+      transform: scale(1.1);
+    }
+
+    /* Gradient Fade Overlays */
+    .logo-fade-left,
+    .logo-fade-right {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 150px;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .logo-fade-left {
+      left: 0;
+      background: linear-gradient(to right, rgba(249, 250, 251, 1) 0%, rgba(249, 250, 251, 0) 100%);
+    }
+
+    .logo-fade-right {
+      right: 0;
+      background: linear-gradient(to left, rgba(249, 250, 251, 1) 0%, rgba(249, 250, 251, 0) 100%);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .stat-number {
+        font-size: 2.5rem;
+      }
+
+      .cta-box {
+        padding: 3rem 2rem;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-gray-50 relative selection:bg-indigo-500 selection:text-white">
+  <!-- Fixed Animated Background Layer - Balanced Aurora Palette -->
+  <div class="fixed inset-0 -z-50 overflow-hidden pointer-events-none bg-slate-50">
+    <!-- Cool Teal: Represents Modern Structure -->
+    <div
+      class="absolute top-0 left-[-10%] w-[60%] h-[60%] bg-teal-300 rounded-full mix-blend-multiply filter blur-[100px] opacity-40 animate-blob-bounce">
+    </div>
+
+    <!-- Rich Violet: Represents Deep Tech -->
+    <div
+      class="absolute top-[10%] right-[-10%] w-[60%] h-[60%] bg-violet-400 rounded-full mix-blend-multiply filter blur-[100px] opacity-40 animate-blob-sway">
+    </div>
+
+    <!-- Soft Rose: Adds Warmth & Balance -->
+    <div
+      class="absolute -bottom-20 left-[20%] w-[60%] h-[60%] bg-rose-200 rounded-full mix-blend-multiply filter blur-[100px] opacity-40 animate-blob-spin">
+    </div>
+
+    <div
+      class="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 brightness-100 contrast-150">
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="fixed top-0 left-0 right-0 z-50" id="navbar">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logo -->
+        <div class="flex items-center gap-3">
+          <img src="images/fuzen-logo.png" alt="Fuzen Logo" class="h-10 w-auto">
+        </div>
+
+        <!-- Desktop Navigation -->
+        <div class="hidden md:flex items-center gap-8">
+          <a href="#features" class="text-sm font-medium text-gray-700 hover:text-gray-900 transition">Features</a>
+          <a href="#whyfuzen" class="text-sm font-medium text-gray-700 hover:text-gray-900 transition">Why Fuzen</a>
+          <a href="#integrations"
+            class="text-sm font-medium text-gray-700 hover:text-gray-900 transition">Integrations</a>
+          <a href="#testimonials"
+            class="text-sm font-medium text-gray-700 hover:text-gray-900 transition">Testimonials</a>
+          <a href="#pricing" class="text-sm font-medium text-gray-700 hover:text-gray-900 transition">Pricing</a>
+        </div>
+
+        <!-- CTA Buttons -->
+        <div class="hidden md:flex items-center gap-4">
+          <a href="https://fuzen.app/users/sign_in"
+            class="text-sm font-medium text-gray-700 hover:text-gray-900 transition">Sign In</a>
+          <a href="https://fuzen.app/users/sign_up" class="btn-primary">Get Started Free</a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button class="md:hidden p-2">
+          <i class="fas fa-bars text-xl"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+    <!-- Gradient Orbs -->
+    <div class="gradient-orb w-96 h-96 bg-indigo-400 absolute top-0 left-0 float"></div>
+    <div class="gradient-orb w-96 h-96 bg-pink-400 absolute bottom-0 right-0 float" style="animation-delay: 2s"></div>
+    <div class="gradient-orb w-96 h-96 bg-purple-400 absolute top-1/2 left-1/2 float" style="animation-delay: 1s"></div>
+
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 py-32 relative z-10">
+      <div class="text-center max-w-5xl mx-auto">
+        <!-- Badge -->
+        <div
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-indigo-50 to-purple-50 border border-indigo-200 mb-8 fade-in-up">
+          <div class="w-2 h-2 bg-gradient-to-r from-indigo-600 to-purple-600 rounded-full animate-pulse"></div>
+          <span
+            class="text-sm font-semibold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">AI-Powered
+            NoCode Platform</span>
+        </div>
+
+        <!-- Main Headline -->
+        <h1 class="text-5xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight fade-in-up"
+          style="animation-delay: 0.1s">
+          Full-Stack <span class="gradient-text">AI Engineer</span><br class="hidden sm:block" /> for Business Apps
+        </h1>
+
+        <!-- Subheadline -->
+        <p class="text-lg md:text-xl text-gray-500 mb-10 max-w-3xl mx-auto fade-in-up" style="animation-delay: 0.2s">
+          Build full-fledged business apps in minutes using AI. No coding, no hiring,<br class="hidden md:block" />
+          just start with a prompt.
+        </p>
+
+        <!-- Category Pills -->
+        <div class="flex flex-wrap items-center justify-center gap-3 mb-8 fade-in-up" style="animation-delay: 0.3s">
+          <button class="category-pill active" onclick="setCategory(this, 'Business')">
+            <i class="fas fa-briefcase mr-2"></i>Business
+          </button>
+          <button class="category-pill" onclick="setCategory(this, 'SaaS')">
+            <i class="fas fa-cloud mr-2"></i>SaaS
+          </button>
+          <button class="category-pill" onclick="setCategory(this, 'Marketing')">
+            <i class="fas fa-chart-line mr-2"></i>Marketing
+          </button>
+          <button class="category-pill" onclick="setCategory(this, 'AI')">
+            <i class="fas fa-robot mr-2"></i>AI
+          </button>
+          <button class="category-pill" onclick="setCategory(this, 'Others')">
+            <i class="fas fa-ellipsis-h mr-2"></i>Others
+          </button>
+        </div>
+
+        <!-- Interactive Prompt Box -->
+        <div class="prompt-box-container fade-in-up" style="animation-delay: 0.4s">
+          <div class="prompt-box">
+            <textarea id="appPrompt" placeholder="So what are we building today?" class="prompt-textarea" rows="4"
+              oninput="updateCharCounter()"></textarea>
+
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 mt-6">
+              <div class="flex items-center gap-4 text-sm text-gray-500">
+                <div class="flex items-center gap-2">
+                  <i class="fas fa-language text-indigo-600"></i>
+                  <select
+                    class="bg-transparent border-none focus:outline-none font-medium text-gray-700 cursor-pointer">
+                    <option>English</option>
+                    <option>Spanish</option>
+                    <option>French</option>
+                    <option>German</option>
+                  </select>
+                </div>
+                <div class="hidden sm:block h-4 w-px bg-gray-300"></div>
+                <span class="char-counter" id="charCounter">0/2,000</span>
+              </div>
+
+              <button class="generate-btn group" onclick="generateApp()">
+                <span>Generate App</span>
+                <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Trust Indicators -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-16 max-w-4xl mx-auto fade-in-up"
+          style="animation-delay: 0.5s">
+          <div class="text-center">
+            <div
+              class="text-3xl md:text-4xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent mb-1">
+              50K+</div>
+            <div class="text-sm text-gray-600">Active Users</div>
+          </div>
+          <div class="text-center">
+            <div
+              class="text-3xl md:text-4xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent mb-1">
+              10x</div>
+            <div class="text-sm text-gray-600">Faster</div>
+          </div>
+          <div class="text-center">
+            <div
+              class="text-3xl md:text-4xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent mb-1">
+              90%</div>
+            <div class="text-sm text-gray-600">Cost Savings</div>
+          </div>
+          <div class="text-center">
+            <div
+              class="text-3xl md:text-4xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent mb-1">
+              99.9%</div>
+            <div class="text-sm text-gray-600">Uptime</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Social Proof -->
+  <section class="py-20 bg-gray-50 border-y border-gray-200 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <p class="text-center text-sm text-gray-500 mb-12 uppercase tracking-wider font-semibold">
+        Trusted by leading companies worldwide
+      </p>
+
+      <!-- Marquee Animation Container -->
+      <div class="relative">
+        <div class="logo-marquee">
+          <div class="logo-track">
+            <img src="images/geniee-logo.png" alt="Geniee" class="company-logo">
+            <img src="images/exolar-energy-logo.png" alt="Exolar Energy" class="company-logo">
+            <img src="images/kiwifern-logo.png" alt="KiwiFern" class="company-logo">
+            <img src="images/mittal-solar-logo.png" alt="Mittal Solar" class="company-logo">
+            <img src="images/tacticalism-logo.png" alt="Tacticalism" class="company-logo">
+            <img src="images/notehaven-logo.jpeg" alt="NoteHaven" class="company-logo">
+            <img src="images/newminds-logo.avif" alt="NewMinds" class="company-logo">
+            <img src="images/orthopaws-logo.avif" alt="Orthopaws" class="company-logo">
+            <img src="images/safemailer-logo.svg" alt="SafeMailer" class="company-logo">
+            <img src="images/datadriven-logo.svg" alt="DataDriven" class="company-logo">
+            <img src="images/solar-crm-logo.svg" alt="Solar CRM" class="company-logo">
+            <img src="images/construction-pm-logo.svg" alt="Construction PM" class="company-logo">
+
+            <!-- Duplicate for seamless loop -->
+            <img src="images/geniee-logo.png" alt="Geniee" class="company-logo">
+            <img src="images/exolar-energy-logo.png" alt="Exolar Energy" class="company-logo">
+            <img src="images/kiwifern-logo.png" alt="KiwiFern" class="company-logo">
+            <img src="images/mittal-solar-logo.png" alt="Mittal Solar" class="company-logo">
+            <img src="images/tacticalism-logo.png" alt="Tacticalism" class="company-logo">
+            <img src="images/notehaven-logo.jpeg" alt="NoteHaven" class="company-logo">
+            <img src="images/newminds-logo.avif" alt="NewMinds" class="company-logo">
+            <img src="images/orthopaws-logo.avif" alt="Orthopaws" class="company-logo">
+            <img src="images/safemailer-logo.svg" alt="SafeMailer" class="company-logo">
+            <img src="images/datadriven-logo.svg" alt="DataDriven" class="company-logo">
+            <img src="images/solar-crm-logo.svg" alt="Solar CRM" class="company-logo">
+            <img src="images/construction-pm-logo.svg" alt="Construction PM" class="company-logo">
+          </div>
+        </div>
+
+        <!-- Gradient Overlays -->
+        <div class="logo-fade-left"></div>
+        <div class="logo-fade-right"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section: Everything You Need -->
+  <section id="features" class="py-12 bg-white/60 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-5xl md:text-6xl font-bold mb-4 text-gray-900 tracking-tight">
+          Everything You Need.<br />
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 to-purple-600">Nothing You
+            Don't.</span>
+        </h2>
+        <p class="text-lg text-gray-500 max-w-2xl mx-auto">
+          Enterprise-grade features that scale with your ambition
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Feature 1 -->
+        <div
+          class="group p-8 rounded-[2rem] bg-white border border-gray-100 hover:border-transparent hover:shadow-[0_8px_30px_rgb(0,0,0,0.04)] transition-all duration-500 hover:-translate-y-1">
+          <div
+            class="w-14 h-14 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-2xl flex items-center justify-center text-white text-2xl mb-6 shadow-indigo-100 shadow-lg group-hover:scale-110 transition-transform duration-500">
+            <i class="fas fa-brain"></i>
+          </div>
+          <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-indigo-600 transition-colors">AI-Powered
+            Builder</h3>
+          <p class="text-[15px] text-gray-500 leading-relaxed font-medium">
+            Describe your app in plain English. Watch AI build it in real-time. From CRM to e-commerce.
+          </p>
+        </div>
+
+        <!-- Feature 2 -->
+        <div
+          class="group p-8 rounded-[2rem] bg-white border border-gray-100 hover:border-transparent hover:shadow-[0_8px_30px_rgb(0,0,0,0.04)] transition-all duration-500 hover:-translate-y-1">
+          <div
+            class="w-14 h-14 bg-gradient-to-br from-emerald-400 to-green-500 rounded-2xl flex items-center justify-center text-white text-2xl mb-6 shadow-emerald-100 shadow-lg group-hover:scale-110 transition-transform duration-500">
+            <i class="fas fa-database"></i>
+          </div>
+          <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-emerald-600 transition-colors">Integrated
+            Database</h3>
+          <p class="text-[15px] text-gray-500 leading-relaxed font-medium">
+            PostgreSQL with automatic backups, zero-downtime migrations, and real-time sync.
+          </p>
+        </div>
+
+        <!-- Feature 3 -->
+        <div
+          class="group p-8 rounded-[2rem] bg-white border border-gray-100 hover:border-transparent hover:shadow-[0_8px_30px_rgb(0,0,0,0.04)] transition-all duration-500 hover:-translate-y-1">
+          <div
+            class="w-14 h-14 bg-gradient-to-br from-orange-500 to-red-500 rounded-2xl flex items-center justify-center text-white text-2xl mb-6 shadow-orange-100 shadow-lg group-hover:scale-110 transition-transform duration-500">
+            <i class="fas fa-rocket"></i>
+          </div>
+          <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-orange-600 transition-colors">One-Click
+            Deploy</h3>
+          <p class="text-[15px] text-gray-500 leading-relaxed font-medium">
+            Global CDN, automatic SSL, edge caching. Deploy in seconds, scale to millions.
+          </p>
+        </div>
+
+        <!-- Feature 4 -->
+        <div
+          class="group p-8 rounded-[2rem] bg-white border border-gray-100 hover:border-transparent hover:shadow-[0_8px_30px_rgb(0,0,0,0.04)] transition-all duration-500 hover:-translate-y-1">
+          <div
+            class="w-14 h-14 bg-gradient-to-br from-pink-500 to-rose-500 rounded-2xl flex items-center justify-center text-white text-2xl mb-6 shadow-pink-100 shadow-lg group-hover:scale-110 transition-transform duration-500">
+            <i class="fas fa-mobile-alt"></i>
+          </div>
+          <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-pink-600 transition-colors">Responsive Design
+          </h3>
+          <p class="text-[15px] text-gray-500 leading-relaxed font-medium">
+            Every app is fully responsive. Desktop, tablet, mobile. Beautiful on every device.
+          </p>
+        </div>
+
+        <!-- Feature 5 -->
+        <div
+          class="group p-8 rounded-[2rem] bg-white border border-gray-100 hover:border-transparent hover:shadow-[0_8px_30px_rgb(0,0,0,0.04)] transition-all duration-500 hover:-translate-y-1">
+          <div
+            class="w-14 h-14 bg-gradient-to-br from-amber-400 to-yellow-500 rounded-2xl flex items-center justify-center text-white text-2xl mb-6 shadow-amber-100 shadow-lg group-hover:scale-110 transition-transform duration-500">
+            <i class="fas fa-shield-alt"></i>
+          </div>
+          <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-amber-600 transition-colors">Enterprise
+            Security</h3>
+          <p class="text-[15px] text-gray-500 leading-relaxed font-medium">
+            SOC 2 Type II certified. GDPR & HIPAA compliant. Your data is always safe.
+          </p>
+        </div>
+
+        <!-- Feature 6 -->
+        <div
+          class="group p-8 rounded-[2rem] bg-white border border-gray-100 hover:border-transparent hover:shadow-[0_8px_30px_rgb(0,0,0,0.04)] transition-all duration-500 hover:-translate-y-1">
+          <div
+            class="w-14 h-14 bg-gradient-to-br from-blue-400 to-cyan-500 rounded-2xl flex items-center justify-center text-white text-2xl mb-6 shadow-blue-100 shadow-lg group-hover:scale-110 transition-transform duration-500">
+            <i class="fas fa-users"></i>
+          </div>
+          <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-blue-600 transition-colors">Team
+            Collaboration</h3>
+          <p class="text-[15px] text-gray-500 leading-relaxed font-medium">
+            Real-time editing, version control, roles & permissions. Build together.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Fuzen Section - Light Mode Magazine Style -->
+  <section id="whyfuzen" class="py-16 bg-white/60 backdrop-blur-md overflow-hidden relative">
+    <!-- Decorative Elements -->
+    <div
+      class="absolute top-0 right-0 w-[600px] h-[600px] bg-gradient-to-bl from-indigo-50 to-transparent rounded-full blur-3xl opacity-60">
+    </div>
+    <div
+      class="absolute bottom-0 left-0 w-[600px] h-[600px] bg-gradient-to-tr from-purple-50 to-transparent rounded-full blur-3xl opacity-60">
+    </div>
+
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+      <div class="flex flex-col lg:flex-row gap-20 items-start">
+
+        <!-- Left Column: Editorial Headline -->
+        <div class="lg:w-5/12 sticky top-32">
+          <span
+            class="inline-block py-1 px-3 rounded-full bg-indigo-50 text-indigo-600 text-sm font-bold tracking-wide uppercase mb-6">
+            The New Standard
+          </span>
+          <h2 class="text-6xl md:text-7xl font-bold text-gray-900 leading-tight mb-8 tracking-tight">
+            Why <br />
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-violet-600">Fuzen?</span>
+          </h2>
+          <p class="text-xl text-gray-500 leading-relaxed max-w-md mb-12 font-light">
+            We didn't just build another tool. We reimagined how software is created. <strong
+              class="text-gray-900 font-medium">No blocks. No drag-and-drop. Just pure intent turned into production
+              code.</strong>
+          </p>
+
+          <div class="flex flex-col gap-6">
+            <div class="flex items-center gap-4">
+              <div
+                class="w-12 h-12 rounded-full bg-gray-50 flex items-center justify-center text-indigo-600 shadow-sm border border-gray-100">
+                <i class="fas fa-magic text-xl"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-gray-900">Magical Speed</h4>
+                <p class="text-sm text-gray-500">From idea to app in seconds.</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-4">
+              <div
+                class="w-12 h-12 rounded-full bg-gray-50 flex items-center justify-center text-purple-600 shadow-sm border border-gray-100">
+                <i class="fas fa-code text-xl"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-gray-900">Clean Code</h4>
+                <p class="text-sm text-gray-500">Export quality React & Node.js code.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Flowing Content List -->
+        <div class="lg:w-7/12 flex flex-col gap-16 pt-8">
+
+          <!-- Item 1 -->
+          <div
+            class="group relative pl-8 border-l-2 border-gray-100 hover:border-indigo-500 transition-colors duration-500">
+            <h3 class="text-3xl font-bold text-gray-900 mb-4 group-hover:text-indigo-600 transition-colors">
+              Full-Stack AI Engineer
+            </h3>
+            <p class="text-lg text-gray-600 leading-relaxed mb-6">
+              It doesn't just write snippets. It architects your entire database, builds robust API endpoint layers, and
+              compiles a responsive frontend simultaneously. It's like having a senior engineer pair-programming with
+              you 24/7.
+            </p>
+            <div
+              class="inline-flex items-center text-indigo-600 font-medium border-b border-indigo-200 hover:border-indigo-600 transition-colors cursor-pointer pb-0.5">
+              Read Engineering Docs <i class="fas fa-arrow-right ml-2 text-sm"></i>
+            </div>
+          </div>
+
+          <!-- Item 2 -->
+          <div
+            class="group relative pl-8 border-l-2 border-gray-100 hover:border-purple-500 transition-colors duration-500">
+            <h3 class="text-3xl font-bold text-gray-900 mb-4 group-hover:text-purple-600 transition-colors">
+              Usage Based Pricing
+            </h3>
+            <p class="text-lg text-gray-600 leading-relaxed mb-6">
+              Forget expensive monthly subscriptions for idle servers. Fuzen introduces ultra-granular billing where
+              every millisecond of compute is accounted for. Scale to zero when not in use, scale to infinity when
+              viral.
+            </p>
+            <div class="flex items-center gap-4">
+              <span class="text-3xl font-bold text-gray-900 tracking-tight">$0.001</span>
+              <span class="text-sm text-gray-500 bg-gray-100 px-3 py-1 rounded-full">per API call</span>
+            </div>
+          </div>
+
+          <!-- Item 3 -->
+          <div
+            class="group relative pl-8 border-l-2 border-gray-100 hover:border-emerald-500 transition-colors duration-500">
+            <h3 class="text-3xl font-bold text-gray-900 mb-4 group-hover:text-emerald-600 transition-colors">
+              Managed Infrastructure
+            </h3>
+            <p class="text-lg text-gray-600 leading-relaxed mb-6">
+              Zero DevOps headaches. We handle the SSL certificates, load balancers, database replication, and global
+              CDN distribution. You focus on the product, we ensure it stays online and lightning fast.
+            </p>
+            <ul class="grid grid-cols-2 gap-3 text-gray-500 text-sm font-medium">
+              <li class="flex items-center gap-2"><i class="fas fa-check text-emerald-500"></i> Global CDN</li>
+              <li class="flex items-center gap-2"><i class="fas fa-check text-emerald-500"></i> Auto-Scaling</li>
+              <li class="flex items-center gap-2"><i class="fas fa-check text-emerald-500"></i> Daily Backups</li>
+              <li class="flex items-center gap-2"><i class="fas fa-check text-emerald-500"></i> Enterprise Security</li>
+            </ul>
+          </div>
+
+          <!-- Item 4 -->
+          <div
+            class="group relative pl-8 border-l-2 border-gray-100 hover:border-pink-500 transition-colors duration-500">
+            <h3 class="text-3xl font-bold text-gray-900 mb-4 group-hover:text-pink-600 transition-colors">
+              Vibrant Marketplace
+            </h3>
+            <p class="text-lg text-gray-600 leading-relaxed mb-6">
+              Don't reinvent the wheel. Access thousands of community-built templates, UI kits, and logic flows. Clone a
+              "Uber-like" backend or a "SaaS Dashboard" frontend with a single click and start customizing.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Integrations Section: Readily Integrate -->
+  <section id="integrations" class="py-12 bg-white/60 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-5xl md:text-6xl font-bold mb-4 text-gray-900 tracking-tight">
+          Readily Integrate<br />
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 to-pink-500">Your Favorite
+            Tools</span>
+        </h2>
+        <p class="text-lg text-gray-500 max-w-2xl mx-auto">
+          1000+ integrations ready to use. Connect everything seamlessly.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6 mb-12 max-w-5xl mx-auto">
+        <!-- Stripe -->
+        <div
+          class="group h-24 bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md hover:border-gray-200 flex items-center justify-center transition-all duration-300">
+          <i class="fab fa-stripe text-4xl text-[#635BFF] transform group-hover:scale-110 transition-transform"></i>
+        </div>
+
+        <!-- Google -->
+        <div
+          class="group h-24 bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md hover:border-gray-200 flex items-center justify-center transition-all duration-300">
+          <i class="fab fa-google text-3xl text-[#4285F4] transform group-hover:scale-110 transition-transform"></i>
+        </div>
+
+        <!-- AWS -->
+        <div
+          class="group h-24 bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md hover:border-gray-200 flex items-center justify-center transition-all duration-300">
+          <i class="fab fa-aws text-4xl text-[#FF9900] transform group-hover:scale-110 transition-transform"></i>
+        </div>
+
+        <!-- Slack -->
+        <div
+          class="group h-24 bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md hover:border-gray-200 flex items-center justify-center transition-all duration-300">
+          <i class="fab fa-slack text-3xl text-[#4A154B] transform group-hover:scale-110 transition-transform"></i>
+        </div>
+
+        <!-- PayPal -->
+        <div
+          class="group h-24 bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md hover:border-gray-200 flex items-center justify-center transition-all duration-300">
+          <i class="fab fa-paypal text-3xl text-[#00457C] transform group-hover:scale-110 transition-transform"></i>
+        </div>
+
+        <!-- Mailchimp -->
+        <div
+          class="group h-24 bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md hover:border-gray-200 flex items-center justify-center transition-all duration-300">
+          <i class="fab fa-mailchimp text-3xl text-[#FFE01B] transform group-hover:scale-110 transition-transform"></i>
+        </div>
+
+        <!-- Shopify -->
+        <div
+          class="group h-24 bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md hover:border-gray-200 flex items-center justify-center transition-all duration-300">
+          <i class="fab fa-shopify text-3xl text-[#96bf48] transform group-hover:scale-110 transition-transform"></i>
+        </div>
+
+        <!-- Salesforce -->
+        <div
+          class="group h-24 bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md hover:border-gray-200 flex items-center justify-center transition-all duration-300">
+          <i class="fab fa-salesforce text-4xl text-[#00A1E0] transform group-hover:scale-110 transition-transform"></i>
+        </div>
+
+        <!-- HubSpot -->
+        <div
+          class="group h-24 bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md hover:border-gray-200 flex items-center justify-center transition-all duration-300">
+          <i class="fab fa-hubspot text-3xl text-[#ff7a59] transform group-hover:scale-110 transition-transform"></i>
+        </div>
+
+        <!-- Dropbox -->
+        <div
+          class="group h-24 bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md hover:border-gray-200 flex items-center justify-center transition-all duration-300">
+          <i class="fab fa-dropbox text-3xl text-[#0061FF] transform group-hover:scale-110 transition-transform"></i>
+        </div>
+
+        <!-- GitHub -->
+        <div
+          class="group h-24 bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md hover:border-gray-200 flex items-center justify-center transition-all duration-300">
+          <i class="fab fa-github text-4xl text-[#181717] transform group-hover:scale-110 transition-transform"></i>
+        </div>
+
+        <!-- Discord -->
+        <div
+          class="group h-24 bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md hover:border-gray-200 flex items-center justify-center transition-all duration-300">
+          <i class="fab fa-discord text-3xl text-[#5865F2] transform group-hover:scale-110 transition-transform"></i>
+        </div>
+      </div>
+
+      <div class="text-center">
+        <a href="https://market.fuzen.app" target="_blank"
+          class="inline-flex items-center px-6 py-3 border border-gray-200 text-sm font-medium rounded-full text-gray-700 bg-white hover:bg-gray-50 hover:border-gray-300 transition-all duration-200 shadow-sm">
+          View All Integrations <span class="ml-2">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Section -->
+  <section id="pricing" class="py-16 bg-white/60 backdrop-blur-md border-t border-gray-100">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">Start free. Scale as you grow. No hidden fees.
+        </h2>
+        <p class="text-gray-500">Enterprise-grade features that scale with your ambition</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto items-end">
+        <!-- Starter -->
+        <div
+          class="bg-white rounded-[2.5rem] p-8 border border-gray-100 hover:border-indigo-100 transition-all duration-300 hover:shadow-xl hover:-translate-y-2 shadow-sm h-fit relative group">
+          <div class="text-center mb-8">
+            <h3 class="font-bold text-xl text-gray-900 mb-2 group-hover:text-indigo-600 transition-colors">Starter</h3>
+            <p class="text-gray-500 text-sm">Perfect for side projects</p>
+          </div>
+          <div class="flex items-baseline justify-center mb-8">
+            <span class="text-6xl font-bold text-gray-900 tracking-tight">$0</span>
+            <span class="text-gray-400 font-medium ml-2 text-xl">/month</span>
+          </div>
+          <ul class="space-y-5 mb-8">
+            <li class="flex items-center gap-4">
+              <i class="fas fa-check text-green-500 text-2xl drop-shadow-sm"></i>
+              <span class="text-gray-700 font-bold text-xl">5 Active Projects</span>
+            </li>
+            <li class="flex items-center gap-4">
+              <i class="fas fa-check text-green-500 text-2xl drop-shadow-sm"></i>
+              <span class="text-gray-700 font-bold text-xl">10GB Storage</span>
+            </li>
+            <li class="flex items-center gap-4">
+              <i class="fas fa-check text-green-500 text-2xl drop-shadow-sm"></i>
+              <span class="text-gray-700 font-bold text-xl">Community Support</span>
+            </li>
+            <li class="flex items-center gap-4">
+              <i class="fas fa-check text-gray-300 text-2xl"></i>
+              <span class="text-gray-400 font-medium text-xl decoration-gray-300 line-through">All Integrations</span>
+            </li>
+          </ul>
+          <a href="#"
+            class="block w-full py-4 rounded-xl border-2 border-indigo-50 text-indigo-600 font-bold text-center hover:bg-indigo-50 transition-colors">Get
+            Started</a>
+        </div>
+
+        <!-- Pro -->
+        <div
+          class="bg-white rounded-[2.5rem] p-8 border-2 border-indigo-600 shadow-2xl shadow-indigo-100 relative scale-105 z-10 hover:scale-[1.07] transition-all duration-300">
+          <div
+            class="absolute -top-5 left-1/2 -translate-x-1/2 bg-gradient-to-r from-purple-600 to-pink-600 text-white px-6 py-2 rounded-full text-xs font-bold uppercase tracking-wider shadow-lg shadow-pink-200">
+            Most Popular</div>
+          <div class="text-center mb-8 pt-4">
+            <h3 class="font-bold text-xl text-gray-900 mb-2">Pro</h3>
+            <p class="text-gray-500 text-sm">For professional builders</p>
+          </div>
+          <div class="flex items-baseline justify-center mb-8">
+            <span class="text-6xl font-bold text-gray-900 tracking-tight">$49</span>
+            <span class="text-gray-400 font-medium ml-2 text-xl">/month</span>
+          </div>
+          <ul class="space-y-5 mb-8">
+            <li class="flex items-center gap-4">
+              <i class="fas fa-check text-green-500 text-2xl drop-shadow-sm"></i>
+              <span class="text-gray-700 font-bold text-xl">Unlimited Projects</span>
+            </li>
+            <li class="flex items-center gap-4">
+              <i class="fas fa-check text-green-500 text-2xl drop-shadow-sm"></i>
+              <span class="text-gray-700 font-bold text-xl">100GB Storage</span>
+            </li>
+            <li class="flex items-center gap-4">
+              <i class="fas fa-check text-green-500 text-2xl drop-shadow-sm"></i>
+              <span class="text-gray-700 font-bold text-xl">Priority Support</span>
+            </li>
+            <li class="flex items-center gap-4">
+              <i class="fas fa-check text-green-500 text-2xl drop-shadow-sm"></i>
+              <span class="text-gray-700 font-bold text-xl">Custom Domains</span>
+            </li>
+            <li class="flex items-center gap-4">
+              <i class="fas fa-check text-green-500 text-2xl drop-shadow-sm"></i>
+              <span class="text-gray-700 font-bold text-xl">Advanced Analytics</span>
+            </li>
+          </ul>
+          <a href="#"
+            class="block w-full py-4 rounded-xl bg-indigo-600 text-white font-bold text-center hover:bg-indigo-700 transition-colors shadow-lg shadow-indigo-200">Start
+            Free Trial</a>
+        </div>
+
+        <!-- Enterprise -->
+        <div
+          class="bg-white rounded-[2.5rem] p-8 border border-gray-100 hover:border-indigo-100 transition-all duration-300 hover:shadow-xl hover:-translate-y-2 shadow-sm h-fit relative group">
+          <div class="text-center mb-8">
+            <h3 class="font-bold text-xl text-gray-900 mb-2 group-hover:text-indigo-600 transition-colors">Enterprise
+            </h3>
+            <p class="text-gray-500 text-sm">For scaling companies</p>
+          </div>
+          <div class="flex items-baseline justify-center mb-8">
+            <span class="text-5xl font-bold text-gray-900 tracking-tight">Custom</span>
+          </div>
+          <ul class="space-y-5 mb-8">
+            <li class="flex items-center gap-4">
+              <i class="fas fa-check text-green-500 text-2xl drop-shadow-sm"></i>
+              <span class="text-gray-700 font-bold text-xl">Everything in Pro</span>
+            </li>
+            <li class="flex items-center gap-4">
+              <i class="fas fa-check text-green-500 text-2xl drop-shadow-sm"></i>
+              <span class="text-gray-700 font-bold text-xl">Dedicated Support</span>
+            </li>
+            <li class="flex items-center gap-4">
+              <i class="fas fa-check text-green-500 text-2xl drop-shadow-sm"></i>
+              <span class="text-gray-700 font-bold text-xl">99.99% SLA</span>
+            </li>
+            <li class="flex items-center gap-4">
+              <i class="fas fa-check text-green-500 text-2xl drop-shadow-sm"></i>
+              <span class="text-gray-700 font-bold text-xl">On-Premise</span>
+            </li>
+          </ul>
+          <a href="#"
+            class="block w-full py-4 rounded-xl border-2 border-indigo-50 text-indigo-600 font-bold text-center hover:bg-indigo-50 transition-colors">Contact
+            Sales</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section id="testimonials" class="pt-12 pb-24 bg-white/60 backdrop-blur-md relative">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="text-center mb-20">
+        <h2 class="text-5xl md:text-6xl font-bold mb-6 text-gray-900">
+          What Our Users Are Saying
+        </h2>
+        <p class="text-xl text-gray-500 max-w-2xl mx-auto font-light">
+          See how others are using Fuzen to quickly create professional applications.
+        </p>
+      </div>
+
+      <!-- Masonry Layout with Fade Mask -->
+      <div class="relative max-h-[850px] overflow-hidden">
+        <div class="columns-1 md:columns-2 lg:columns-3 gap-6 space-y-6">
+
+          <!-- Video 1: Highlights my work -->
+          <div
+            class="break-inside-avoid relative rounded-[2rem] overflow-hidden group cursor-pointer w-full bg-gray-100 aspect-[4/3]"
+            onclick="playVideo(this, 'DbNdVhLpf_I')">
+            <img src="https://img.youtube.com/vi/DbNdVhLpf_I/maxresdefault.jpg"
+              class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              alt="Thumbnail">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div
+                class="w-16 h-16 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center transition-transform duration-300 group-hover:scale-110 border border-white/30">
+                <i class="fas fa-play text-white text-xl ml-1"></i>
+              </div>
+            </div>
+            <div class="absolute bottom-8 left-8 right-8">
+              <p class="text-white font-bold text-lg leading-snug">Highlights my work and attract clients
+                effortlessly.
+              </p>
+            </div>
+          </div>
+
+          <!-- Video 2: Supercharged -->
+          <div
+            class="break-inside-avoid relative rounded-[2rem] overflow-hidden group cursor-pointer w-full bg-gray-100 aspect-[3/4]"
+            onclick="playVideo(this, '3V2gaOvLtLI')">
+            <img src="https://img.youtube.com/vi/3V2gaOvLtLI/maxresdefault.jpg"
+              class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              alt="Thumbnail">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div
+                class="w-16 h-16 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center transition-transform duration-300 group-hover:scale-110 border border-white/30">
+                <i class="fas fa-play text-white text-xl ml-1"></i>
+              </div>
+            </div>
+            <div class="absolute bottom-8 left-8 right-8">
+              <p class="text-white font-bold text-xl leading-snug">Supercharged my consulting practice.</p>
+            </div>
+          </div>
+
+          <!-- Profile Avatar 1 -->
+          <div class="break-inside-avoid bg-gray-50 rounded-[2rem] p-6 flex flex-col items-center justify-center h-48">
+            <div class="w-20 h-20 rounded-full overflow-hidden mb-3 border-4 border-white shadow-sm">
+              <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" alt="User">
+            </div>
+          </div>
+
+
+          <!-- Video 3: Empowered me -->
+          <div
+            class="break-inside-avoid relative rounded-[2rem] overflow-hidden group cursor-pointer w-full bg-gray-100 aspect-video"
+            onclick="playVideo(this, 'ifONUPnuSv8')">
+            <img src="https://img.youtube.com/vi/ifONUPnuSv8/maxresdefault.jpg"
+              class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              alt="Thumbnail">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div
+                class="w-16 h-16 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center transition-transform duration-300 group-hover:scale-110 border border-white/30">
+                <i class="fas fa-play text-white text-xl ml-1"></i>
+              </div>
+            </div>
+            <div class="absolute bottom-8 left-8 right-8">
+              <p class="text-white font-bold text-lg leading-snug">Empowered me to take control of my online
+                presence.
+              </p>
+            </div>
+          </div>
+
+          <!-- Text Testimonial 1 -->
+          <div class="break-inside-avoid bg-[#F3F4F6] rounded-[2rem] p-10 relative mb-6">
+            <div class="flex flex-col items-center text-center">
+              <div class="w-16 h-16 rounded-full overflow-hidden mb-4 grayscale">
+                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="User" class="object-cover w-full h-full">
+              </div>
+              <h4 class="font-bold text-gray-900 text-lg">jxtisreal</h4>
+              <p class="text-[11px] text-gray-400 uppercase tracking-widest font-medium mb-8">GRAPHIC DESIGNER
+              </p>
+              <p class="text-gray-500 text-[15px] leading-7 italic font-medium">
+                "I recently discovered Fuzen AI on X and got excited. One minimalist fashion landing page stood
+                out
+                clean,
+                bold, with that premium vibe. I loved the colors, subtle animations, everything."
+              </p>
+            </div>
+            <div
+              class="absolute bottom-6 right-6 w-8 h-8 rounded-full bg-[#1e293b] flex items-center justify-center text-white text-xs shadow-lg transform rotate-[-45deg] group-hover:rotate-0 transition-transform">
+              <i class="fas fa-arrow-right"></i>
+            </div>
+          </div>
+
+          <!-- Profile Avatar 2 -->
+          <div
+            class="break-inside-avoid bg-gradient-to-tr from-gray-50 to-white rounded-[2rem] p-6 flex flex-col items-center justify-center h-56 relative overflow-hidden">
+            <div class="absolute top-4 right-4 text-purple-300 text-4xl opacity-50"><i class="fas fa-quote-right"></i>
+            </div>
+            <div
+              class="w-24 h-24 rounded-full overflow-hidden mb-3 z-10 border-4 border-white shadow-md grayscale opacity-80">
+              <img src="https://randomuser.me/api/portraits/men/85.jpg" alt="User" class="object-cover w-full h-full">
+            </div>
+          </div>
+
+
+          <!-- Text Testimonial 2 -->
+          <div class="break-inside-avoid bg-[#F3F4F6] rounded-[2rem] p-10 relative mb-6">
+            <div class="flex flex-col items-center text-center">
+              <h4 class="font-bold text-gray-400 mb-2 text-lg">ui.debbie</h4>
+              <p class="text-[11px] text-gray-400 uppercase tracking-widest font-medium mb-8">CREATOR</p>
+              <p class="text-gray-500 text-[15px] leading-7 italic font-medium">
+                "I designed a whole app in less than 30 minutes with @FuzenAI, the amazing part is you can also
+                design a
+                website, export the code! So what are you waiting for? Try now!"
+              </p>
+            </div>
+            <div
+              class="absolute bottom-6 right-6 w-8 h-8 rounded-full bg-[#1e293b] flex items-center justify-center text-white text-xs shadow-lg transform rotate-[-45deg]">
+              <i class="fas fa-arrow-right"></i>
+            </div>
+          </div>
+
+          <!-- Video 4: Saving me -->
+          <div
+            class="break-inside-avoid relative rounded-[2rem] overflow-hidden group cursor-pointer w-full bg-gray-100 aspect-square"
+            onclick="playVideo(this, 'tNTDFmibvE0')">
+            <img src="https://img.youtube.com/vi/tNTDFmibvE0/maxresdefault.jpg"
+              class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              alt="Thumbnail">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div
+                class="w-16 h-16 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center transition-transform duration-300 group-hover:scale-110 border border-white/30">
+                <i class="fas fa-play text-white text-xl ml-1"></i>
+              </div>
+            </div>
+            <div class="absolute bottom-8 left-8 right-8">
+              <p class="text-white font-bold text-xl leading-snug">Saving me over 90% budget.</p>
+            </div>
+          </div>
+
+          <!-- Profile Avatar 3 -->
+          <div
+            class="break-inside-avoid bg-[#F9FAFB] rounded-[2rem] p-6 flex flex-col items-center justify-center py-12">
+            <div
+              class="w-16 h-16 rounded-full overflow-hidden mb-4 border-4 border-white shadow-sm grayscale opacity-70">
+              <img src="https://randomuser.me/api/portraits/men/44.jpg" alt="User" class="object-cover w-full h-full">
+            </div>
+            <h4 class="font-bold text-gray-300 text-sm">Tarun Yadav</h4>
+          </div>
+
+        </div>
+
+        <!-- Gradient Overlay -->
+        <div
+          class="absolute bottom-0 left-0 right-0 h-64 bg-gradient-to-t from-white via-white/90 to-transparent z-10 pointer-events-none">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Script for Facade Player -->
+  <script>
+    function playVideo(element, videoId) {
+      element.innerHTML = '<iframe width="100%" height="100%" src="https://www.youtube.com/embed/' + videoId + '?autoplay=1" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+    }
+  </script>
+
+  <!-- Pricing Section -->
+  <section id="pricing" class="py-32">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="text-center mb-20">
+        <h2 class="text-5xl md:text-6xl font-bold mb-6">
+          Simple, <span class="gradient-text">Transparent</span> Pricing
+        </h2>
+        <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+          Start free. Scale as you grow. No hidden fees.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+        <!-- Starter -->
+        <div class="pricing-card">
+          <div class="mb-6">
+            <h3 class="text-2xl font-bold mb-2">Starter</h3>
+            <p class="text-gray-600 text-sm">Perfect for side projects</p>
+          </div>
+          <div class="mb-8">
+            <div class="flex items-baseline gap-2">
+              <span class="text-5xl font-bold">$0</span>
+              <span class="text-gray-500">/month</span>
+            </div>
+          </div>
+          <ul class="space-y-4 mb-8">
+            <li class="flex items-start gap-3">
+              <i class="fas fa-check text-green-500 mt-1"></i>
+              <span class="text-gray-700">5 Active Projects</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <i class="fas fa-check text-green-500 mt-1"></i>
+              <span class="text-gray-700">10GB Storage</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <i class="fas fa-check text-green-500 mt-1"></i>
+              <span class="text-gray-700">Community Support</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <i class="fas fa-check text-green-500 mt-1"></i>
+              <span class="text-gray-700">All Templates</span>
+            </li>
+          </ul>
+          <a href="https://fuzen.app/users/sign_up" class="btn-secondary w-full text-center">
+            Get Started Free
+          </a>
+        </div>
+
+        <!-- Pro (Featured) -->
+        <div class="pricing-card featured">
+          <div class="mb-6">
+            <h3 class="text-2xl font-bold mb-2">Pro</h3>
+            <p class="text-gray-600 text-sm">For professional builders</p>
+          </div>
+          <div class="mb-8">
+            <div class="flex items-baseline gap-2">
+              <span class="text-5xl font-bold">$49</span>
+              <span class="text-gray-500">/month</span>
+            </div>
+          </div>
+          <ul class="space-y-4 mb-8">
+            <li class="flex items-start gap-3">
+              <i class="fas fa-check text-green-500 mt-1"></i>
+              <span class="text-gray-700">Unlimited Projects</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <i class="fas fa-check text-green-500 mt-1"></i>
+              <span class="text-gray-700">100GB Storage</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <i class="fas fa-check text-green-500 mt-1"></i>
+              <span class="text-gray-700">Priority Support</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <i class="fas fa-check text-green-500 mt-1"></i>
+              <span class="text-gray-700">Custom Domain</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <i class="fas fa-check text-green-500 mt-1"></i>
+              <span class="text-gray-700">Advanced Analytics</span>
+            </li>
+          </ul>
+          <a href="https://fuzen.app/users/sign_up" class="btn-primary w-full text-center">
+            Start Free Trial
+          </a>
+        </div>
+
+        <!-- Enterprise -->
+        <div class="pricing-card">
+          <div class="mb-6">
+            <h3 class="text-2xl font-bold mb-2">Enterprise</h3>
+            <p class="text-gray-600 text-sm">For scaling companies</p>
+          </div>
+          <div class="mb-8">
+            <div class="flex items-baseline gap-2">
+              <span class="text-5xl font-bold">Custom</span>
+            </div>
+          </div>
+          <ul class="space-y-4 mb-8">
+            <li class="flex items-start gap-3">
+              <i class="fas fa-check text-green-500 mt-1"></i>
+              <span class="text-gray-700">Everything in Pro</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <i class="fas fa-check text-green-500 mt-1"></i>
+              <span class="text-gray-700">Dedicated Support</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <i class="fas fa-check text-green-500 mt-1"></i>
+              <span class="text-gray-700">99.99% SLA</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <i class="fas fa-check text-green-500 mt-1"></i>
+              <span class="text-gray-700">On-Premise Option</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <i class="fas fa-check text-green-500 mt-1"></i>
+              <span class="text-gray-700">Custom Integrations</span>
+            </li>
+          </ul>
+          <a href="#bookcall" class="btn-secondary w-full text-center">
+            Contact Sales
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Book Call CTA -->
+  <section id="bookcall" class="py-32 bg-gray-50">
+    <div class="max-w-5xl mx-auto px-6 lg:px-8">
+      <div class="cta-box text-center">
+        <div class="relative z-10">
+          <div class="inline-block p-4 bg-white/10 backdrop-blur-md rounded-full mb-6">
+            <i class="fas fa-calendar-alt text-5xl"></i>
+          </div>
+          <h2 class="text-5xl md:text-6xl font-bold mb-6">
+            Book Your 60 Min<br />
+            Strategy Call
+          </h2>
+          <p class="text-xl text-white/90 mb-10 max-w-2xl mx-auto leading-relaxed">
+            Schedule a personalized demo with our experts. Learn how Fuzen can transform your business and get
+            answers
+            to all your questions.
+          </p>
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a href="https://calendly.com/fuzen/60min" target="_blank"
+              class="bg-white text-indigo-600 px-10 py-4 rounded-12px font-bold text-lg hover:shadow-2xl transition-all hover:scale-105"
+              style="border-radius: 12px;">
+              Schedule Now →
+            </a>
+            <a href="#pricing"
+              class="bg-white/10 backdrop-blur-md border-2 border-white/30 text-white px-10 py-4 rounded-12px font-bold text-lg hover:bg-white/20 transition-all"
+              style="border-radius: 12px;">
+              View Pricing
+            </a>
+          </div>
+          <p class="mt-8 text-white/70 text-sm">
+            <i class="fas fa-clock mr-2"></i>
+            60-minute session · No commitment required · Free consultation
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="py-32">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="glass-card p-12 lg:p-16 text-center">
+        <h2 class="text-5xl md:text-6xl font-bold mb-6">
+          Ready To Build The<br />
+          <span class="gradient-text">Future?</span>
+        </h2>
+        <p class="text-xl text-gray-600 mb-10 max-w-2xl mx-auto">
+          Join 50,000+ builders creating amazing applications with Fuzen. Start for free, no credit card
+          required.
+        </p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a href="https://fuzen.app/users/sign_up" class="btn-primary text-lg px-10 py-4">
+            Start Building Free →
+          </a>
+          <a href="https://docs.fuzen.app" target="_blank" class="btn-secondary text-lg px-10 py-4">
+            View Documentation
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-gray-200 pt-20 pb-10 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="grid md:grid-cols-5 gap-12 mb-16">
+        <!-- Brand -->
+        <div class="md:col-span-2">
+          <div class="flex items-center gap-3 mb-6">
+            <img src="images/fuzen-logo.png" alt="Fuzen Logo" class="h-10 w-auto">
+          </div>
+          <p class="text-gray-600 mb-6 leading-relaxed">
+            Building the future of no-code development with AI. Create production-ready applications in minutes.
+          </p>
+          <div class="flex items-center gap-4">
+            <a href="https://twitter.com/AppsFuzen" target="_blank"
+              class="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center hover:bg-indigo-600 hover:text-white transition text-gray-700">
+              <i class="fab fa-twitter"></i>
+            </a>
+            <a href="https://linkedin.com/company/fuzen-io" target="_blank"
+              class="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center hover:bg-indigo-600 hover:text-white transition text-gray-700">
+              <i class="fab fa-linkedin"></i>
+            </a>
+            <a href="https://youtube.com/@fuzenio" target="_blank"
+              class="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center hover:bg-indigo-600 hover:text-white transition text-gray-700">
+              <i class="fab fa-youtube"></i>
+            </a>
+            <a href="https://github.com/fuzen-io" target="_blank"
+              class="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center hover:bg-indigo-600 hover:text-white transition text-gray-700">
+              <i class="fab fa-github"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Product -->
+        <div>
+          <h4 class="font-bold mb-4">Product</h4>
+          <ul class="space-y-3">
+            <li><a href="#features" class="text-gray-600 hover:text-indigo-600 transition text-sm">Features</a>
+            </li>
+            <li><a href="#pricing" class="text-gray-600 hover:text-indigo-600 transition text-sm">Pricing</a>
+            </li>
+            <li><a href="https://market.fuzen.app" target="_blank"
+                class="text-gray-600 hover:text-indigo-600 transition text-sm">Templates</a></li>
+            <li><a href="https://market.fuzen.app" target="_blank"
+                class="text-gray-600 hover:text-indigo-600 transition text-sm">Marketplace</a></li>
+          </ul>
+        </div>
+
+        <!-- Resources -->
+        <div>
+          <h4 class="font-bold mb-4">Resources</h4>
+          <ul class="space-y-3">
+            <li><a href="https://docs.fuzen.app" target="_blank"
+                class="text-gray-600 hover:text-indigo-600 transition text-sm">Documentation</a></li>
+            <li><a href="/p/blogs" class="text-gray-600 hover:text-indigo-600 transition text-sm">Blog</a></li>
+            <li><a href="https://community.fuzen.app" target="_blank"
+                class="text-gray-600 hover:text-indigo-600 transition text-sm">Community</a></li>
+            <li><a href="https://youtube.com/@fuzenio" target="_blank"
+                class="text-gray-600 hover:text-indigo-600 transition text-sm">Video Guides</a></li>
+          </ul>
+        </div>
+
+        <!-- Company -->
+        <div>
+          <h4 class="font-bold mb-4">Company</h4>
+          <ul class="space-y-3">
+            <li><a href="/p/about" class="text-gray-600 hover:text-indigo-600 transition text-sm">About</a></li>
+            <li><a href="/p/contact_us" class="text-gray-600 hover:text-indigo-600 transition text-sm">Contact</a></li>
+            <li><a href="/p/careers" class="text-gray-600 hover:text-indigo-600 transition text-sm">Careers</a>
+            </li>
+            <li><a href="/p/privacy" class="text-gray-600 hover:text-indigo-600 transition text-sm">Privacy</a>
+            </li>
+            <li><a href="/p/terms" class="text-gray-600 hover:text-indigo-600 transition text-sm">Terms</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="border-t border-gray-200 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+        <p class="text-gray-500 text-sm">
+          © 2024 Fuzen. All rights reserved.
+        </p>
+        <p class="text-gray-400 text-sm">
+          Made with ❤️ for builders worldwide
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // Parallax effect for gradient orbs
+    window.addEventListener('scroll', () => {
+      const scrolled = window.pageYOffset;
+      const orbs = document.querySelectorAll('.gradient-orb');
+      orbs.forEach((orb, index) => {
+        const speed = 0.2 + (index * 0.1);
+        orb.style.transform = `translateY(${scrolled * speed}px)`;
+      });
+    });
+
+    // Intersection Observer for fade-in animations
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -100px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, observerOptions);
+
+    // Observe all cards and sections
+    document.querySelectorAll('.glass-card, .testimonial-card, .pricing-card, .feature-card, .bento-item').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(30px)';
+      el.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+      observer.observe(el);
+    });
+
+    // Character counter for prompt textarea
+    function updateCharCounter() {
+      const textarea = document.getElementById('appPrompt');
+      const counter = document.getElementById('charCounter');
+      const length = textarea.value.length;
+      counter.textContent = `${length}/2,000`;
+
+      // Change color if approaching limit
+      if (length > 1800) {
+        counter.style.color = '#ef4444'; // red
+      } else if (length > 1500) {
+        counter.style.color = '#f59e0b'; // amber
+      } else {
+        counter.style.color = '#6b7280'; // gray
+      }
+    }
+
+    // Category pill selection
+    function setCategory(element, category) {
+      // Remove active class from all pills
+      document.querySelectorAll('.category-pill').forEach(pill => {
+        pill.classList.remove('active');
+      });
+      // Add active class to clicked pill
+      element.classList.add('active');
+
+      // Optionally update placeholder based on category
+      const textarea = document.getElementById('appPrompt');
+      const placeholders = {
+        'Business': 'Build a CRM system to manage customer relationships and sales pipeline...',
+        'SaaS': 'Create a subscription management platform with billing and analytics...',
+        'Marketing': 'Build an email campaign tool with analytics and A/B testing...',
+        'AI': 'Create an AI-powered chatbot for customer support...',
+        'Others': 'So what are we building today?'
+      };
+      textarea.placeholder = placeholders[category] || placeholders['Others'];
+    }
+
+    // Generate app function
+    function generateApp() {
+      const prompt = document.getElementById('appPrompt').value.trim();
+
+      if (prompt.length === 0) {
+        alert('Please describe what you want to build!');
+        return;
+      }
+
+      // Redirect to signup with prompt as parameter
+      const encodedPrompt = encodeURIComponent(prompt);
+      window.location.href = `https://fuzen.app/users/sign_up?prompt=${encodedPrompt}`;
+    }
+
+    // Allow Enter + Cmd/Ctrl to submit
+    document.getElementById('appPrompt').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) {
+        generateApp();
+      }
+    });
+  </script>
+</body>
+
+</html>
